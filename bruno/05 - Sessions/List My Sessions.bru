@@ -1,0 +1,50 @@
+meta {
+  name: List My Sessions
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}{{apiPath}}/sessions/my-sessions
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+tests {
+  test("Status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  test("Response is an array", function() {
+    expect(res.getBody()).to.be.an('array');
+  });
+}
+
+docs {
+  # List My Sessions
+  
+  Lista todas las sesiones activas del usuario autenticado.
+  
+  ## Requiere:
+  - Authentication: Bearer token
+  
+  ## Respuesta exitosa (200):
+  ```json
+  [
+    {
+      "id": "uuid",
+      "userId": "uuid",
+      "deviceInfo": "Mozilla/5.0...",
+      "ipAddress": "192.168.1.1",
+      "createdAt": "2026-02-13T10:00:00Z",
+      "lastUsedAt": "2026-02-13T10:30:00Z",
+      "expiresAt": "2026-02-20T10:00:00Z",
+      "active": true
+    }
+  ]
+  ```
+}

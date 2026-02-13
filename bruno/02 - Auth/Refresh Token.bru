@@ -1,0 +1,50 @@
+meta {
+  name: Refresh Token
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}{{apiPath}}/auth/refresh
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "refreshToken": "{{refreshToken}}"
+  }
+}
+
+tests {
+  test("Status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  // Actualizar tokens
+  const body = res.getBody();
+  if (body.accessToken) {
+    bru.setEnvVar("accessToken", body.accessToken);
+  }
+  if (body.refreshToken) {
+    bru.setEnvVar("refreshToken", body.refreshToken);
+  }
+}
+
+docs {
+  # Refresh Token
+  
+  Obtiene un nuevo accessToken usando el refreshToken.
+  
+  Usar cuando el accessToken expire (15 minutos de validez).
+  
+  ## Respuesta exitosa (200):
+  ```json
+  {
+    "accessToken": "eyJhbGc...",
+    "refreshToken": "eyJhbGc...",
+    "tokenType": "Bearer",
+    "expiresIn": 900
+  }
+  ```
+}

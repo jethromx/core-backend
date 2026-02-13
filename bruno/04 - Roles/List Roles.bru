@@ -1,0 +1,61 @@
+meta {
+  name: List Roles
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}{{apiPath}}/roles?page=0&size=20
+  body: none
+  auth: bearer
+}
+
+params:query {
+  page: 0
+  size: 20
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+tests {
+  test("Status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  test("Response has content array", function() {
+    expect(res.getBody().content).to.be.an('array');
+  });
+}
+
+docs {
+  # List Roles
+  
+  Lista todos los roles del sistema (paginado).
+  
+  ## Requiere:
+  - Permission: READ_ROLES
+  - Authentication: Bearer token
+  
+  ## Query params:
+  - page: Número de página (default: 0)
+  - size: Tamaño de página (default: 20)
+  
+  ## Respuesta exitosa (200):
+  ```json
+  {
+    "content": [
+      {
+        "id": "uuid",
+        "name": "ADMIN",
+        "description": "Administrator role",
+        "createdAt": "2026-02-13T10:00:00Z",
+        "permissions": ["READ_USERS", "CREATE_USERS", "..."]
+      }
+    ],
+    "totalElements": 5,
+    "totalPages": 1
+  }
+  ```
+}

@@ -1,0 +1,43 @@
+meta {
+  name: Logout All Devices
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}{{apiPath}}/auth/logout-all
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+tests {
+  test("Status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  // Limpiar tokens del entorno
+  bru.setEnvVar("accessToken", "");
+  bru.setEnvVar("refreshToken", "");
+}
+
+docs {
+  # Logout All Devices
+  
+  Cierra todas las sesiones activas del usuario en todos los dispositivos.
+  
+  Invalida todos los refreshTokens del usuario.
+  
+  ## Requiere:
+  - Authentication: Bearer token
+  
+  ## Respuesta exitosa (200):
+  ```json
+  {
+    "message": "All sessions logged out successfully"
+  }
+  ```
+}

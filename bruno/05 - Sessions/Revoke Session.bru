@@ -1,0 +1,39 @@
+meta {
+  name: Revoke Session
+  type: http
+  seq: 3
+}
+
+delete {
+  url: {{baseUrl}}{{apiPath}}/sessions/{{sessionId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+tests {
+  test("Status is 204", function() {
+    expect(res.getStatus()).to.equal(204);
+  });
+}
+
+docs {
+  # Revoke Session
+  
+  Revoca (elimina) una sesión específica.
+  
+  Útil para cerrar sesión en dispositivos específicos.
+  
+  ## Requiere:
+  - Authentication: Bearer token
+  - La sesión debe pertenecer al usuario autenticado
+  
+  ## Path params:
+  - sessionId: UUID de la sesión a revocar
+  
+  ## Respuesta exitosa (204):
+  No content - Sesión revocada exitosamente.
+}

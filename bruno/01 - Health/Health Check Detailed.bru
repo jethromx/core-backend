@@ -1,0 +1,28 @@
+meta {
+  name: Health Check Detailed
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/actuator/health/readiness
+  body: none
+  auth: none
+}
+
+tests {
+  test("Status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}
+
+docs {
+  # Health Check Detallado
+  
+  Verifica el estado detallado del servicio incluyendo:
+  - Database connection
+  - Disk space
+  - Other components
+  
+  **Endpoint público** - No requiere autenticación.
+}

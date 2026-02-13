@@ -1,0 +1,51 @@
+meta {
+  name: Update Role
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}{{apiPath}}/roles/{{roleId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "name": "UPDATED_ROLE",
+    "description": "Updated description",
+    "permissionIds": []
+  }
+}
+
+tests {
+  test("Status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}
+
+docs {
+  # Update Role
+  
+  Actualiza los datos de un rol existente.
+  
+  ## Requiere:
+  - Permission: UPDATE_ROLES
+  - Authentication: Bearer token
+  
+  ## Path params:
+  - roleId: UUID del rol a actualizar
+  
+  ## Request body:
+  ```json
+  {
+    "name": "UPDATED_ROLE",
+    "description": "Updated description",
+    "permissionIds": ["perm-uuid"]
+  }
+  ```
+}

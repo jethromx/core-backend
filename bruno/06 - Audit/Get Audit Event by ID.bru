@@ -1,0 +1,59 @@
+meta {
+  name: Get Audit Event by ID
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}{{apiPath}}/audit/{{auditId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+tests {
+  test("Status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  test("Response has event type", function() {
+    expect(res.getBody().eventType).to.be.a('string');
+  });
+}
+
+docs {
+  # Get Audit Event by ID
+  
+  Obtiene los detalles completos de un evento de auditoría específico.
+  
+  ## Requiere:
+  - Permission: READ_AUDIT
+  - Authentication: Bearer token
+  
+  ## Path params:
+  - auditId: UUID del evento de auditoría
+  
+  ## Respuesta exitosa (200):
+  ```json
+  {
+    "id": "uuid",
+    "eventType": "USER_CREATED",
+    "userId": "admin-uuid",
+    "userEmail": "admin@local.dev",
+    "targetEntityType": "USER",
+    "targetEntityId": "new-user-uuid",
+    "ipAddress": "192.168.1.1",
+    "userAgent": "Mozilla/5.0...",
+    "success": true,
+    "details": "User created: newuser@example.com",
+    "metadata": {
+      "email": "newuser@example.com",
+      "roles": ["USER"]
+    },
+    "timestamp": "2026-02-13T10:00:00Z"
+  }
+  ```
+}

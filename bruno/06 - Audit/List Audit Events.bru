@@ -1,0 +1,81 @@
+meta {
+  name: List Audit Events
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}{{apiPath}}/audit?page=0&size=20
+  body: none
+  auth: bearer
+}
+
+params:query {
+  page: 0
+  size: 20
+  ~eventType: USER_LOGIN
+  ~userId: 
+  ~startDate: 
+  ~endDate: 
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+tests {
+  test("Status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  test("Response has content array", function() {
+    expect(res.getBody().content).to.be.an('array');
+  });
+}
+
+docs {
+  # List Audit Events
+  
+  Lista todos los eventos de auditoría del sistema (paginado).
+  
+  ## Requiere:
+  - Permission: READ_AUDIT
+  - Authentication: Bearer token
+  
+  ## Query params:
+  - page: Número de página (default: 0)
+  - size: Tamaño de página (default: 20, max: 100)
+  - eventType: Filtrar por tipo (USER_LOGIN, USER_CREATED, etc.)
+  - userId: Filtrar por usuario (UUID)
+  - startDate: Filtrar desde fecha (ISO-8601)
+  - endDate: Filtrar hasta fecha (ISO-8601)
+  
+  ## Tipos de eventos:
+  - USER_LOGIN, USER_LOGOUT
+  - USER_CREATED, USER_UPDATED, USER_DELETED
+  - ROLE_CREATED, ROLE_UPDATED, ROLE_DELETED
+  - PERMISSION_ASSIGNED, PERMISSION_REMOVED
+  - PASSWORD_CHANGED
+  - SESSION_CREATED, SESSION_REVOKED
+  
+  ## Respuesta exitosa (200):
+  ```json
+  {
+    "content": [
+      {
+        "id": "uuid",
+        "eventType": "USER_LOGIN",
+        "userId": "uuid",
+        "userEmail": "user@example.com",
+        "ipAddress": "192.168.1.1",
+        "userAgent": "Mozilla/5.0...",
+        "success": true,
+        "details": "Login successful",
+        "timestamp": "2026-02-13T10:00:00Z"
+      }
+    ],
+    "totalElements": 150,
+    "totalPages": 8
+  }
+  ```
+}

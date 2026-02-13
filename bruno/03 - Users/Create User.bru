@@ -1,0 +1,67 @@
+meta {
+  name: Create User
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}{{apiPath}}/users
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "email": "newuser@example.com",
+    "password": "NewUser123!",
+    "firstName": "New",
+    "lastName": "User",
+    "enabled": true,
+    "roleIds": []
+  }
+}
+
+tests {
+  test("Status is 201", function() {
+    expect(res.getStatus()).to.equal(201);
+  });
+  
+  test("Response has user id", function() {
+    expect(res.getBody().id).to.be.a('string');
+  });
+  
+  // Guardar el ID del usuario creado
+  const body = res.getBody();
+  if (body.id) {
+    bru.setEnvVar("createdUserId", body.id);
+  }
+}
+
+docs {
+  # Create User
+  
+  Crea un nuevo usuario en el sistema.
+  
+  ## Requiere:
+  - Permission: CREATE_USERS
+  - Authentication: Bearer token
+  
+  ## Request body:
+  ```json
+  {
+    "email": "newuser@example.com",       // Requerido, único
+    "password": "NewUser123!",            // Requerido, min 8 chars
+    "firstName": "New",                   // Requerido
+    "lastName": "User",                   // Requerido
+    "enabled": true,                      // Opcional, default: true
+    "roleIds": ["role-uuid-1", "..."]    // Opcional
+  }
+  ```
+  
+  ## Respuesta exitosa (201):
+  Retorna el usuario creado con su ID.
+}

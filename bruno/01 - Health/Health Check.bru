@@ -1,0 +1,36 @@
+meta {
+  name: Health Check
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/actuator/health
+  body: none
+  auth: none
+}
+
+tests {
+  test("Status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  test("Response has status UP", function() {
+    expect(res.getBody().status).to.equal("UP");
+  });
+}
+
+docs {
+  # Health Check
+  
+  Verifica que el servicio esté activo.
+  
+  **Endpoint público** - No requiere autenticación.
+  
+  ## Respuesta esperada:
+  ```json
+  {
+    "status": "UP"
+  }
+  ```
+}

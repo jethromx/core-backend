@@ -1,0 +1,38 @@
+meta {
+  name: Remove Permission from Role
+  type: http
+  seq: 7
+}
+
+delete {
+  url: {{baseUrl}}{{apiPath}}/roles/{{roleId}}/permissions/{{permissionId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+tests {
+  test("Status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}
+
+docs {
+  # Remove Permission from Role
+  
+  Remueve un permiso de un rol.
+  
+  ## Requiere:
+  - Permission: UPDATE_ROLES
+  - Authentication: Bearer token
+  
+  ## Path params:
+  - roleId: UUID del rol
+  - permissionId: UUID del permiso a remover
+  
+  ## Respuesta exitosa (200):
+  Retorna el rol actualizado sin el permiso removido.
+}

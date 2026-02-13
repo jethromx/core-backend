@@ -1,0 +1,46 @@
+meta {
+  name: Login Test User
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}{{apiPath}}/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{testUserEmail}}",
+    "password": "{{testUserPassword}}"
+  }
+}
+
+tests {
+  test("Status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  // Guardar tokens
+  const body = res.getBody();
+  if (body.accessToken) {
+    bru.setEnvVar("accessToken", body.accessToken);
+  }
+  if (body.refreshToken) {
+    bru.setEnvVar("refreshToken", body.refreshToken);
+  }
+  if (body.userId) {
+    bru.setEnvVar("userId", body.userId);
+  }
+}
+
+docs {
+  # Login Test User
+  
+  Autenticación como usuario de prueba (permisos limitados).
+  
+  Credenciales por defecto:
+  - Email: test@example.com
+  - Password: Test123!
+}

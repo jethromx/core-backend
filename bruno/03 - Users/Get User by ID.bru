@@ -1,0 +1,58 @@
+meta {
+  name: Get User by ID
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}{{apiPath}}/users/{{userId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+tests {
+  test("Status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  test("Response has user id", function() {
+    expect(res.getBody().id).to.be.a('string');
+  });
+}
+
+docs {
+  # Get User by ID
+  
+  Obtiene los detalles de un usuario específico.
+  
+  ## Requiere:
+  - Permission: READ_USERS o READ_OWN_USER (para usuario propio)
+  - Authentication: Bearer token
+  
+  ## Path params:
+  - userId: UUID del usuario
+  
+  ## Respuesta exitosa (200):
+  ```json
+  {
+    "id": "uuid",
+    "email": "user@example.com",
+    "firstName": "John",
+    "lastName": "Doe",
+    "enabled": true,
+    "createdAt": "2026-02-13T10:00:00Z",
+    "updatedAt": "2026-02-13T10:00:00Z",
+    "roles": [
+      {
+        "id": "uuid",
+        "name": "USER",
+        "description": "Basic user role"
+      }
+    ]
+  }
+  ```
+}

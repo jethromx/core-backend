@@ -1,0 +1,38 @@
+meta {
+  name: Assign Permission to Role
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}{{apiPath}}/roles/{{roleId}}/permissions/{{permissionId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+tests {
+  test("Status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}
+
+docs {
+  # Assign Permission to Role
+  
+  Asigna un permiso a un rol existente.
+  
+  ## Requiere:
+  - Permission: UPDATE_ROLES
+  - Authentication: Bearer token
+  
+  ## Path params:
+  - roleId: UUID del rol
+  - permissionId: UUID del permiso a asignar
+  
+  ## Respuesta exitosa (200):
+  Retorna el rol actualizado con sus permisos.
+}

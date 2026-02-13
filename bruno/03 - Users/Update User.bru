@@ -1,0 +1,57 @@
+meta {
+  name: Update User
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}{{apiPath}}/users/{{userId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "email": "updated@example.com",
+    "firstName": "Updated",
+    "lastName": "User",
+    "enabled": true,
+    "roleIds": []
+  }
+}
+
+tests {
+  test("Status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}
+
+docs {
+  # Update User
+  
+  Actualiza los datos de un usuario existente.
+  
+  ## Requiere:
+  - Permission: UPDATE_USERS o UPDATE_OWN_USER (para usuario propio)
+  - Authentication: Bearer token
+  
+  ## Path params:
+  - userId: UUID del usuario a actualizar
+  
+  ## Request body:
+  ```json
+  {
+    "email": "updated@example.com",
+    "firstName": "Updated",
+    "lastName": "User",
+    "enabled": true,
+    "roleIds": ["role-uuid"]
+  }
+  ```
+  
+  **Nota:** Para cambiar password, usa el endpoint específico.
+}

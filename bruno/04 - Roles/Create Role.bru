@@ -1,0 +1,57 @@
+meta {
+  name: Create Role
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}{{apiPath}}/roles
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "name": "CUSTOM_ROLE",
+    "description": "Custom role for specific purposes",
+    "permissionIds": []
+  }
+}
+
+tests {
+  test("Status is 201", function() {
+    expect(res.getStatus()).to.equal(201);
+  });
+  
+  // Guardar el ID del rol creado
+  const body = res.getBody();
+  if (body.id) {
+    bru.setEnvVar("createdRoleId", body.id);
+  }
+}
+
+docs {
+  # Create Role
+  
+  Crea un nuevo rol en el sistema.
+  
+  ## Requiere:
+  - Permission: CREATE_ROLES
+  - Authentication: Bearer token
+  
+  ## Request body:
+  ```json
+  {
+    "name": "CUSTOM_ROLE",                    // Requerido, único
+    "description": "Role description",        // Opcional
+    "permissionIds": ["perm-uuid-1", "..."]  // Opcional
+  }
+  ```
+  
+  ## Respuesta exitosa (201):
+  Retorna el rol creado con su ID.
+}
