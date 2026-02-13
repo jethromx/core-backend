@@ -1,0 +1,38 @@
+meta {
+  name: Revoke All Sessions
+  type: http
+  seq: 3
+}
+
+delete {
+  url: {{baseUrl}}{{apiPath}}/sessions
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+tests {
+  test("Status is 204", function() {
+    expect(res.getStatus()).to.equal(204);
+  });
+}
+
+docs {
+  # Revoke All Sessions
+  
+  Revoca todas las sesiones activas del usuario (logout en todos los dispositivos).
+  
+  ## Requiere:
+  - Authentication: Bearer token
+  
+  ## Respuesta exitosa (204):
+  No content - todas las sesiones fueron revocadas exitosamente.
+  
+  ## Casos de uso:
+  - Cerrar sesión en todos los dispositivos
+  - Seguridad: si crees que tu cuenta fue comprometida
+  - Política de empresa: cerrar todas las sesiones al cambiar contraseña
+}

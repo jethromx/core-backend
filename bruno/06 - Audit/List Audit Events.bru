@@ -1,11 +1,11 @@
 meta {
-  name: List Audit Events
+  name: List My Audit Events
   type: http
   seq: 1
 }
 
 get {
-  url: {{baseUrl}}{{apiPath}}/audit?page=0&size=20
+  url: {{baseUrl}}{{apiPath}}/audit/me?page=0&size=20
   body: none
   auth: bearer
 }
@@ -13,10 +13,6 @@ get {
 params:query {
   page: 0
   size: 20
-  ~eventType: USER_LOGIN
-  ~userId: 
-  ~startDate: 
-  ~endDate: 
 }
 
 auth:bearer {
@@ -34,48 +30,38 @@ tests {
 }
 
 docs {
-  # List Audit Events
+  # List My Audit Events
   
-  Lista todos los eventos de auditoría del sistema (paginado).
+  Lista los eventos de auditoría del usuario autenticado (paginado).
   
   ## Requiere:
-  - Permission: READ_AUDIT
   - Authentication: Bearer token
   
   ## Query params:
   - page: Número de página (default: 0)
-  - size: Tamaño de página (default: 20, max: 100)
-  - eventType: Filtrar por tipo (USER_LOGIN, USER_CREATED, etc.)
-  - userId: Filtrar por usuario (UUID)
-  - startDate: Filtrar desde fecha (ISO-8601)
-  - endDate: Filtrar hasta fecha (ISO-8601)
+  - size: Tamaño de página (default: 50, max: 100)
   
   ## Tipos de eventos:
-  - USER_LOGIN, USER_LOGOUT
-  - USER_CREATED, USER_UPDATED, USER_DELETED
-  - ROLE_CREATED, ROLE_UPDATED, ROLE_DELETED
-  - PERMISSION_ASSIGNED, PERMISSION_REMOVED
-  - PASSWORD_CHANGED
-  - SESSION_CREATED, SESSION_REVOKED
+  - LOGIN_SUCCESS, LOGIN_FAILED
+  - LOGOUT, LOGOUT_ALL
+  - TOKEN_REFRESH, TOKEN_REVOKED
+  - USER_UPDATED, PASSWORD_CHANGED
+  - ROLE_ASSIGNED, ROLE_REMOVED
   
   ## Respuesta exitosa (200):
   ```json
-  {
-    "content": [
-      {
-        "id": "uuid",
-        "eventType": "USER_LOGIN",
-        "userId": "uuid",
-        "userEmail": "user@example.com",
-        "ipAddress": "192.168.1.1",
-        "userAgent": "Mozilla/5.0...",
-        "success": true,
-        "details": "Login successful",
-        "timestamp": "2026-02-13T10:00:00Z"
-      }
-    ],
-    "totalElements": 150,
-    "totalPages": 8
-  }
+  [
+    {
+      "id": "uuid",
+      "eventType": "LOGIN_SUCCESS",
+      "userId": "uuid",
+      "username": "user@example.com",
+      "ipAddress": "192.168.1.1",
+      "userAgent": "Mozilla/5.0...",
+      "details": "Login successful",
+      "timestamp": "2026-02-13T10:00:00Z",
+      "success": true
+    }
+  ]
   ```
 }

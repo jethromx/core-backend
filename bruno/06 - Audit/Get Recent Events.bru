@@ -1,0 +1,97 @@
+meta {
+  name: Get Recent Events
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}{{apiPath}}/audit/recent?hours=24&page=0&size=20
+  body: none
+  auth: bearer
+}
+
+params:query {
+  hours: 24
+  page: 0
+  size: 20
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+tests {
+  test("Status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  test("Response is array", function() {
+    expect(res.getBody()).to.be.an('array');
+  });
+  
+  test("Events are recent", function() {
+    const events = res.getBody();
+    if (events.length > 0) {
+      const eventTime = new Date(events[0].timestamp);
+      const hoursAgo = (Date.now() - eventTime) / (1000 * 60 * 60);
+      expect(hoursAgo).to.be.lessThan(24);
+    }
+  });
+}
+
+docs {
+  # Get Recent Events
+  
+  Obtiene eventos de auditoría recientes dentro de un período de tiempo (solo ADMIN).
+  
+  ## Requiere:
+  - Role: ADMIN
+  - Authentication: Bearer token
+  
+  ## Query params:
+  - hours: Número de horas hacia atrás (requerido)
+  - page: Número de página (default: 0)
+  - size: Tamaño de página (default: 50)
+  
+  ## Casos de uso:
+  - Monitoreo de actividad reciente del sistema
+  - Análisis de eventos en tiempo real
+  - Dashboard de seguridad
+  
+  ## Ejemplos de uso:
+  - `?hours=1` - Última hora
+  - `?hours=24` - Último día
+  - `?hours=168` - Última semana
+  
+  ## Respuesta exitosa (200):
+  ```json
+  [
+    {
+      "id": "uuid",
+      "eventType": "LOGIN_SUCCESS",
+      "userId": "uuid",
+      "username": "admin@local.dev",
+      "ipAddress": "192.168.1.1",
+      "userAgent": "Mozilla/5.0...",
+      "details": "Login successful",
+      "timestamp": "2026-02-13T22:00:00Z",
+      "success": true
+    },
+    {
+      "id": "uuid",
+      "eventType": "LOGOUT",
+      "userId": "uuid",
+      "username": "test@example.com",
+      "ipAddress": "192.168.1.2",
+      "userAgent": "curl/7.68.0",
+      "details": "User logged out",
+      "timestamp": "2026-02-13T21:30:00Z",
+      "success": true
+    }
+  ]
+  ```
+  
+  ## Errores:
+  - 403: Usuario no tiene rol ADMIN
+  - 400: hours no proporcionado o inválido
+}

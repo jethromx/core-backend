@@ -20,7 +20,7 @@ import lombok.Setter;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class RefreshTokenEntity extends Auditable {
+public class RefreshTokenEntity {
 
     @Id
     @GeneratedValue
@@ -56,5 +56,15 @@ public class RefreshTokenEntity extends Auditable {
 
     @Column(name = "last_used_at")
     private Instant lastUsedAt;
+    
+    // Audit fields (manually managed - not using Auditable base class because refresh_tokens uses revoked_at instead of deleted_at)
+    @Column(name = "created_by")
+    private UUID createdBy;
+
+    @Column(name = "updated_at")
+    private Instant updatedAt;
+
+    @Column(name = "updated_by")
+    private UUID updatedBy;
 }
 

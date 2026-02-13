@@ -1,0 +1,76 @@
+meta {
+  name: Get Failed Events
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}{{apiPath}}/audit/failed?page=0&size=20
+  body: none
+  auth: bearer
+}
+
+params:query {
+  page: 0
+  size: 20
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+tests {
+  test("Status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  test("Response is array", function() {
+    expect(res.getBody()).to.be.an('array');
+  });
+  
+  test("Events are failed", function() {
+    const events = res.getBody();
+    if (events.length > 0) {
+      expect(events[0].success).to.equal(false);
+    }
+  });
+}
+
+docs {
+  # Get Failed Events
+  
+  Obtiene eventos de auditoría con estado de error (solo ADMIN).
+  
+  ## Requiere:
+  - Role: ADMIN
+  - Authentication: Bearer token
+  
+  ## Query params:
+  - page: Número de página (default: 0)
+  - size: Tamaño de página (default: 50)
+  
+  ## Casos de uso:
+  - Monitorear intentos de login fallidos
+  - Detectar posibles ataques de fuerza bruta
+  - Auditar errores de autenticación/autorización
+  
+  ## Respuesta exitosa (200):
+  ```json
+  [
+    {
+      "id": "uuid",
+      "eventType": "LOGIN_FAILED",
+      "userId": null,
+      "username": "unknown@example.com",
+      "ipAddress": "192.168.1.100",
+      "userAgent": "curl/7.68.0",
+      "details": "Invalid credentials",
+      "timestamp": "2026-02-13T10:15:00Z",
+      "success": false
+    }
+  ]
+  ```
+  
+  ## Errores:
+  - 403: Usuario no tiene rol ADMIN
+}

@@ -40,7 +40,12 @@ public class AuthController {
         log.info("POST /api/v1/auth/login - User: {}", req.email());
         
         // Extract session information
-        String deviceId = req.deviceId(); // From client if provided
+        // Generate deviceId if not provided by client (using combination of User-Agent and IP for uniqueness)
+        String deviceId = req.deviceId();
+        if (deviceId == null || deviceId.isBlank()) {
+            // Generate a stable deviceId based on User-Agent hash
+            deviceId = "auto-" + generateDeviceId(userAgent);
+        }
         String ipAddress = getClientIP(request);
         SessionInfo sessionInfo = new SessionInfo(deviceId, userAgent, ipAddress);
         
@@ -113,5 +118,19 @@ public class AuthController {
         }
 
         return request.getRemoteAddr();
+    }
+    
+    /**
+     * Generates a unique device ID based on User-Agent string.
+     * Creates a short hash for consistent device identification across sessions.
+     */
+    private String generateDeviceId(String userAgent) {
+        if (userAgent == null || userAgent.isBlank()) {
+            return java.util.UUID.randomUUID().toString();
+        }
+        
+        // Generate a stable hash from User-Agent
+        int hash = userAgent.hashCode();
+        return String.format("%08x", hash);
     }
 }

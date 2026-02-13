@@ -50,38 +50,38 @@ public class TestDataLoader {
                                 .build());
                     });
 
-            // Crear usuario de prueba si no existe
+            // Crear usuario de prueba/admin si no existe (test@example.com)
             if (!userRepository.findByEmail("test@example.com").isPresent()) {
-                log.info("Creating test user...");
+                log.info("Creating test/admin user...");
                 UserEntity testUser = UserEntity.builder()
                         .email("test@example.com")
                         .passwordHash(passwordEncoder.encode("Test123!"))
                         .firstName("Test")
-                        .lastName("User")
+                        .lastName("Admin")
                         .status("ACTIVE")
                         .createdAt(Instant.now())
-                        .roles(Set.of(userRole))
+                        .roles(Set.of(userRole, adminRole))  // Admin y User roles
                         .build();
                 userRepository.save(testUser);
-                log.info("✅ Test user created: test@example.com / Test123!");
+                log.info("✅ Test/Admin user created: test@example.com / Test123!");
             } else {
-                log.info("Test user already exists");
+                log.info("Test/Admin user already exists");
             }
 
-            // Crear usuario admin si no existe
-            if (!userRepository.findByEmail("admin@example.com").isPresent()) {
-                log.info("Creating admin user...");
+            // Crear usuario admin alternativo si no existe (admin@local.dev)
+            if (!userRepository.findByEmail("admin@local.dev").isPresent()) {
+                log.info("Creating admin@local.dev user...");
                 UserEntity adminUser = UserEntity.builder()
-                        .email("admin@example.com")
+                        .email("admin@local.dev")
                         .passwordHash(passwordEncoder.encode("Admin123!"))
                         .firstName("Admin")
-                        .lastName("User")
-                        .status("INACTIVE")
+                        .lastName("Local")
+                        .status("ACTIVE")
                         .createdAt(Instant.now())
                         .roles(Set.of(userRole, adminRole))
                         .build();
                 userRepository.save(adminUser);
-                log.info("✅ Admin user created: admin@example.com / Admin123!");
+                log.info("✅ Admin user created: admin@local.dev / Admin123!");
             } else {
                 log.info("Admin user already exists");
             }
