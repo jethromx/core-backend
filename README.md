@@ -36,6 +36,7 @@ Diseñado para iniciar rápidamente cualquier proyecto backend con una base sól
 - ✅ Principios SOLID y Clean Code
 - ✅ Inyección de dependencias por constructor
 - ✅ Inmutabilidad donde es apropiado (records, value objects)
+- ✅ **Versionado Semántico de API** con política de deprecación
 
 ### 🔐 Seguridad
 - ✅ **JWT Authentication** (Access + Refresh tokens)
@@ -44,6 +45,7 @@ Diseñado para iniciar rápidamente cualquier proyecto backend con una base sól
 - ✅ CORS configurable
 - ✅ Rate Limiting con Bucket4j
 - ✅ Filtros de seguridad ordenados correctamente
+- ✅ Gestión de sesiones por dispositivo con auditoría
 
 ### 📊 Observabilidad
 - ✅ **Structured Logging** con MDC (requestId, userId, correlationId)
@@ -288,7 +290,8 @@ Toda la documentación está organizada en la carpeta [docs/](docs/):
 | [👥 docs/ROLE_CRUD_DOCUMENTATION.md](docs/ROLE_CRUD_DOCUMENTATION.md) | Gestión de roles y permisos |
 | [📊 docs/OBSERVABILITY.md](docs/OBSERVABILITY.md) | Logging, métricas y monitoreo |
 | [📋 docs/AUDIT_DOCUMENTATION.md](docs/AUDIT_DOCUMENTATION.md) | Sistema de auditoría |
-| [🔍 docs/VALIDACION_LOGGING.md](docs/VALIDACION_LOGGING.md) | Validación del sistema de logging |
+| [� docs/API_VERSIONING.md](docs/API_VERSIONING.md) | **Versionado semántico y deprecación de API** |
+| [�🔍 docs/VALIDACION_LOGGING.md](docs/VALIDACION_LOGGING.md) | Validación del sistema de logging |
 | [🎯 docs/FINALIZACION_V1.0.0.md](docs/FINALIZACION_V1.0.0.md) | Release notes v1.0.0 |
 
 **Colección de API:** [bruno/](bruno/) - Prueba el API con Bruno

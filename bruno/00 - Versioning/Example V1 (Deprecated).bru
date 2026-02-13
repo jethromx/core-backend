@@ -1,0 +1,51 @@
+meta {
+  name: Example V1 (Deprecated)
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/v1/example/123
+  body: none
+  auth: none
+}
+
+tests {
+  test("Status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  test("Has deprecation header", function() {
+    expect(res.getHeader('Deprecation')).to.equal('true');
+  });
+  
+  test("Has replacement header", function() {
+    expect(res.getHeader('X-API-Replacement')).to.be.a('string');
+  });
+}
+
+docs {
+  # Example V1 (DEPRECATED)
+  
+  ⚠️ **Este endpoint está deprecated y será eliminado en v2.0.0**
+  
+  Ejemplo de endpoint deprecated que retorna headers de advertencia.
+  
+  ## Headers de respuesta:
+  - `Deprecation: true`
+  - `X-API-Deprecated-Since: 1.2.0`
+  - `X-API-Remove-In: 2.0.0`
+  - `X-API-Replacement: GET /api/v2/example/123`
+  - `Link: </api/v2/example/123>; rel="successor-version"`
+  
+  ## Respuesta exitosa (200):
+  ```json
+  {
+    "id": "123",
+    "data": "Example data v1",
+    "version": "1"
+  }
+  ```
+  
+  **Migrar a:** GET /api/v2/example/{id}
+}

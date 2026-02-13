@@ -1,0 +1,54 @@
+meta {
+  name: Example V3 (Preview)
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/api/v3/example/123
+  body: none
+  auth: none
+}
+
+tests {
+  test("Status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  test("Has links", function() {
+    expect(res.getBody().links).to.be.an('object');
+  });
+}
+
+docs {
+  # Example V3 (PREVIEW)
+  
+  🧪 **Versión en preview - NO usar en producción**
+  
+  Ejemplo de endpoint en fase beta. Puede cambiar sin aviso previo.
+  
+  ## Respuesta exitosa (200):
+  ```json
+  {
+    "id": "123",
+    "data": "Example data v3",
+    "metadata": {
+      "created": "2026-02-13",
+      "modified": "2026-02-13",
+      "author": "system"
+    },
+    "links": {
+      "self": "/api/v3/example/123",
+      "related": "/api/v3/example/123/related"
+    },
+    "version": "3"
+  }
+  ```
+  
+  ## Nuevas features (experimental):
+  - HATEOAS links
+  - Author tracking
+  - Hypermedia controls
+  
+  ⚠️ Solo para testing y feedback. Sujeto a cambios.
+}

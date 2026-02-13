@@ -1,0 +1,41 @@
+meta {
+  name: Test Unsupported Version
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/api/v99/example/123
+  body: none
+  auth: none
+}
+
+tests {
+  test("Status is 404", function() {
+    expect(res.getStatus()).to.equal(404);
+  });
+  
+  test("Error message", function() {
+    expect(res.getBody().error).to.include('not supported');
+  });
+  
+  test("Lists supported versions", function() {
+    expect(res.getBody().supportedVersions).to.be.an('array');
+  });
+}
+
+docs {
+  # Test Unsupported Version
+  
+  Ejemplo de error cuando se intenta acceder a una versión no soportada.
+  
+  ## Respuesta de error (404):
+  ```json
+  {
+    "error": "API version v99 is not supported",
+    "supportedVersions": ["v1", "v2"]
+  }
+  ```
+  
+  El sistema valida automáticamente que la versión solicitada exista.
+}

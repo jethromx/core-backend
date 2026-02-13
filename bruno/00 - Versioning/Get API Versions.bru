@@ -1,0 +1,52 @@
+meta {
+  name: Get API Versions
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/versions
+  body: none
+  auth: none
+}
+
+tests {
+  test("Status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  test("Response is array", function() {
+    expect(res.getBody()).to.be.an('array');
+  });
+  
+  test("Has version info", function() {
+    const versions = res.getBody();
+    expect(versions[0]).to.have.property('version');
+    expect(versions[0]).to.have.property('status');
+  });
+}
+
+docs {
+  # Get API Versions
+  
+  Lista todas las versiones disponibles del API con su estado y fechas importantes.
+  
+  ## Respuesta exitosa (200):
+  ```json
+  [
+    {
+      "version": "v1",
+      "status": "current",
+      "releaseDate": "2026-02-01",
+      "deprecationDate": null,
+      "sunsetDate": null,
+      "notes": "Primera versión estable del API"
+    }
+  ]
+  ```
+  
+  ## Estados posibles:
+  - **current**: Versión activa y recomendada
+  - **deprecated**: Funciona pero se eliminará pronto
+  - **sunset**: Ya no disponible
+}

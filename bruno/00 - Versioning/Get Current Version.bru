@@ -1,0 +1,40 @@
+meta {
+  name: Get Current Version
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/versions/current
+  body: none
+  auth: none
+}
+
+tests {
+  test("Status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  test("Has version", function() {
+    expect(res.getBody().version).to.be.a('string');
+  });
+  
+  test("Has status", function() {
+    expect(res.getBody().status).to.equal('current');
+  });
+}
+
+docs {
+  # Get Current Version
+  
+  Obtiene la versión actual recomendada del API.
+  
+  ## Respuesta exitosa (200):
+  ```json
+  {
+    "version": "v1",
+    "status": "current",
+    "baseUrl": "/api/v1"
+  }
+  ```
+}

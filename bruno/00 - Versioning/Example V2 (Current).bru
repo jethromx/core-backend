@@ -1,0 +1,51 @@
+meta {
+  name: Example V2 (Current)
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/v2/example/123
+  body: none
+  auth: none
+}
+
+tests {
+  test("Status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  test("No deprecation header", function() {
+    expect(res.getHeader('Deprecation')).to.be.undefined;
+  });
+  
+  test("Has metadata", function() {
+    expect(res.getBody().metadata).to.be.an('object');
+  });
+}
+
+docs {
+  # Example V2 (CURRENT)
+  
+  ✅ **Versión actual y recomendada**
+  
+  Ejemplo de endpoint actual con estructura de datos mejorada.
+  
+  ## Respuesta exitosa (200):
+  ```json
+  {
+    "id": "123",
+    "data": "Example data v2",
+    "metadata": {
+      "created": "2026-02-13",
+      "modified": "2026-02-13"
+    },
+    "version": "2"
+  }
+  ```
+  
+  ## Mejoras respecto a v1:
+  - Incluye metadata
+  - Mejor rendimiento
+  - Estructura más consistente
+}
