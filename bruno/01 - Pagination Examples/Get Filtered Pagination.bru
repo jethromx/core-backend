@@ -1,0 +1,18 @@
+meta {
+  name: Get Filtered Pagination
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/v1/examples/pagination/filtered?page=0&size=10&status=ACTIVE&search=Item 1
+  body: none
+  auth: none
+}
+
+params:query {
+  page: 0
+  size: 10
+  status: ACTIVE
+  search: Item 1
+}

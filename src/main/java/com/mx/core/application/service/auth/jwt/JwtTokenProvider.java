@@ -76,6 +76,7 @@ public class JwtTokenProvider {
      *   <li><b>sub:</b> ID del usuario (UUID)</li>
      *   <li><b>email:</b> Email del usuario</li>
      *   <li><b>roles:</b> Lista de roles (ej: ["ADMIN", "USER"])</li>
+     *   <li><b>permissions:</b> Lista de permissions (ej: ["users.read", "users.write"])</li>
      *   <li><b>typ:</b> "access" (tipo de token)</li>
      *   <li><b>iat:</b> Fecha de emisión</li>
      *   <li><b>exp:</b> Fecha de expiración (iat + accessTtlMin)</li>
@@ -85,9 +86,10 @@ public class JwtTokenProvider {
      * @param userId ID único del usuario
      * @param email Email del usuario
      * @param roles Lista de nombres de roles del usuario
+     * @param permissions Lista de permission keys del usuario
      * @return Token JWT firmado como String
      */
-    public String generateAccessToken(UUID userId, String email, List<String> roles) {
+    public String generateAccessToken(UUID userId, String email, List<String> roles, List<String> permissions) {
         Instant now = Instant.now();
         Instant exp = now.plusSeconds(props.accessTtlMin() * 60L);
 
@@ -96,6 +98,7 @@ public class JwtTokenProvider {
                 .subject(userId.toString())
                 .claim("email", email)
                 .claim("roles", roles)
+                .claim("permissions", permissions)
                 .claim("typ", "access")
                 .issuedAt(Date.from(now))
                 .expiration(Date.from(exp))

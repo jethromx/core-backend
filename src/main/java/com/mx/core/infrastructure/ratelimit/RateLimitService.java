@@ -10,7 +10,6 @@ import org.springframework.stereotype.Component;
 
 import io.github.bucket4j.Bandwidth;
 import io.github.bucket4j.Bucket;
-import io.github.bucket4j.BucketConfiguration;
 
 @Component
 public class RateLimitService {
@@ -27,10 +26,6 @@ public class RateLimitService {
         Bandwidth limit = Bandwidth.builder()
                 .capacity(capacity)
                 .refillGreedy(capacity, refillDuration)
-                .build();
-        
-        BucketConfiguration configuration = BucketConfiguration.builder()
-                .addLimit(limit)
                 .build();
         
         return Bucket.builder()

@@ -1,5 +1,17 @@
 package com.mx.core.application.service.auth;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyList;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
+import static org.mockito.Mockito.when;
+
 import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneId;
@@ -10,21 +22,10 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyList;
-import static org.mockito.ArgumentMatchers.anyString;
-import static org.mockito.ArgumentMatchers.eq;
 import org.mockito.Mock;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.times;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.verifyNoInteractions;
-import static org.mockito.Mockito.when;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import com.mx.core.application.port.out.PasswordHasherPort;
@@ -84,7 +85,7 @@ class AuthServiceTest {
 
         when(userRepo.findByEmail(TEST_EMAIL)).thenReturn(Optional.of(user));
         when(passwordHasher.matches(TEST_PASSWORD, TEST_PASSWORD_HASH)).thenReturn(true);
-        when(jwtProvider.generateAccessToken(eq(TEST_USER_ID), eq(TEST_EMAIL), anyList())).thenReturn(accessToken);
+        when(jwtProvider.generateAccessToken(eq(TEST_USER_ID), eq(TEST_EMAIL), anyList(), anyList())).thenReturn(accessToken);
         when(jwtProvider.generateRefreshToken(eq(TEST_USER_ID), anyString())).thenReturn(refreshToken);
         
         @SuppressWarnings("unchecked")
@@ -105,7 +106,7 @@ class AuthServiceTest {
 
         verify(userRepo).findByEmail(TEST_EMAIL);
         verify(passwordHasher).matches(TEST_PASSWORD, TEST_PASSWORD_HASH);
-        verify(jwtProvider).generateAccessToken(eq(TEST_USER_ID), eq(TEST_EMAIL), anyList());
+        verify(jwtProvider).generateAccessToken(eq(TEST_USER_ID), eq(TEST_EMAIL), anyList(), anyList());
         verify(jwtProvider).generateRefreshToken(eq(TEST_USER_ID), anyString());
         verify(refreshTokenRepo).save(any(RefreshToken.class));
     }
@@ -217,7 +218,7 @@ class AuthServiceTest {
         when(jwtProvider.isRefreshToken(mockClaims)).thenReturn(true);
         when(refreshTokenRepo.findByJti(jti)).thenReturn(Optional.of(storedToken));
         when(userRepo.findById(TEST_USER_ID)).thenReturn(Optional.of(user));
-        when(jwtProvider.generateAccessToken(eq(TEST_USER_ID), eq(TEST_EMAIL), anyList())).thenReturn("new-access-token");
+        when(jwtProvider.generateAccessToken(eq(TEST_USER_ID), eq(TEST_EMAIL), anyList(), anyList())).thenReturn("new-access-token");
         when(jwtProvider.generateRefreshToken(eq(TEST_USER_ID), anyString())).thenReturn("new-refresh-token");
         when(mockClaims.getExpiration()).thenReturn(Date.from(FIXED_TIME.plusSeconds(86400)));
 

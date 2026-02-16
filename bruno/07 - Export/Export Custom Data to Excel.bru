@@ -1,0 +1,69 @@
+meta {
+  name: Export Custom Data to Excel
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/v1/export/custom?format=EXCEL
+  body: json
+  auth: bearer
+}
+
+params:query {
+  format: EXCEL
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "fileName": "sales_report",
+    "headers": ["Date", "Store", "Revenue", "Expenses", "Profit"],
+    "data": [
+      {
+        "Date": "2024-06-01",
+        "Store": "Store A",
+        "Revenue": 50000,
+        "Expenses": 35000,
+        "Profit": 15000
+      },
+      {
+        "Date": "2024-06-02",
+        "Store": "Store B",
+        "Revenue": 45000,
+        "Expenses": 30000,
+        "Profit": 15000
+      },
+      {
+        "Date": "2024-06-03",
+        "Store": "Store A",
+        "Revenue": 52000,
+        "Expenses": 36000,
+        "Profit": 16000
+      }
+    ]
+  }
+}
+
+docs {
+  Exporta datos personalizados en formato Excel (XLSX).
+  
+  - Requiere autenticación
+  - Requiere permiso: export:custom
+  - El archivo se descarga automáticamente
+  - Nombre de archivo: {fileName}_{timestamp}.xlsx
+  
+  Request Body:
+  - fileName (string, opcional): Nombre base del archivo
+  - headers (string[], requerido): Lista de nombres de columnas
+  - data (object[], requerido): Array de objetos con los datos
+  
+  Características Excel:
+  - Headers con formato especial
+  - Auto-ajuste de columnas
+  - Soporte para números y booleanos nativos
+  - Hoja de cálculo nombrada "Data"
+}

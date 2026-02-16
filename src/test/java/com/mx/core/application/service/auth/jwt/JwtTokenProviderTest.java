@@ -1,10 +1,11 @@
 package com.mx.core.application.service.auth.jwt;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
 import java.util.List;
 import java.util.UUID;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -35,7 +36,7 @@ class JwtTokenProviderTest {
         List<String> roles = List.of("USER", "ADMIN");
 
         // When
-        String token = jwtTokenProvider.generateAccessToken(userId, email, roles);
+        String token = jwtTokenProvider.generateAccessToken(userId, email, roles, List.of("users.read", "roles.read"));
 
         // Then
         assertThat(token).isNotNull();
@@ -81,7 +82,7 @@ class JwtTokenProviderTest {
     void isAccessToken_ReturnsTrue_WhenTypeIsAccess() {
         // Given
         UUID userId = UUID.randomUUID();
-        String token = jwtTokenProvider.generateAccessToken(userId, "test@example.com", List.of("USER"));
+        String token = jwtTokenProvider.generateAccessToken(userId, "test@example.com", List.of("USER"), List.of());
         Claims claims = jwtTokenProvider.parse(token).getPayload();
 
         // When
@@ -125,7 +126,7 @@ class JwtTokenProviderTest {
     void isRefreshToken_ReturnsFalse_WhenTypeIsAccess() {
         // Given
         UUID userId = UUID.randomUUID();
-        String token = jwtTokenProvider.generateAccessToken(userId, "test@example.com", List.of("USER"));
+        String token = jwtTokenProvider.generateAccessToken(userId, "test@example.com", List.of("USER"), List.of());
         Claims claims = jwtTokenProvider.parse(token).getPayload();
 
         // When
@@ -152,7 +153,7 @@ class JwtTokenProviderTest {
         JwtTokenProvider wrongProvider = new JwtTokenProvider(wrongIssuerProps);
         
         UUID userId = UUID.randomUUID();
-        String token = wrongProvider.generateAccessToken(userId, "test@example.com", List.of("USER"));
+        String token = wrongProvider.generateAccessToken(userId, "test@example.com", List.of("USER"), List.of());
 
         // When & Then
         assertThatThrownBy(() -> jwtTokenProvider.parse(token))

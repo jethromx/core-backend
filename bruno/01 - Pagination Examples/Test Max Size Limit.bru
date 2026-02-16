@@ -1,0 +1,34 @@
+meta {
+  name: Test Max Size Limit
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/api/v1/examples/pagination/basic?page=0&size=500
+  body: none
+  auth: none
+}
+
+params:query {
+  page: 0
+  size: 500
+}
+
+docs {
+  # Test Max Size Limit
+  
+  Este endpoint prueba que el tamaño máximo se limita automáticamente a 100.
+  
+  - Request: size=500
+  - Expected: size será limitado a 100
+  
+  **Expected Response:**
+  ```json
+  {
+    "page": {
+      "size": 100
+    }
+  }
+  ```
+}

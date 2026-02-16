@@ -1,0 +1,46 @@
+meta {
+  name: Advanced Search (POST)
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/v1/examples/pagination/advanced
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "page": {
+      "page": 0,
+      "size": 20
+    },
+    "sort": {
+      "fields": [
+        {
+          "field": "name",
+          "direction": "ASC"
+        },
+        {
+          "field": "createdAt",
+          "direction": "DESC"
+        }
+      ]
+    },
+    "filter": {
+      "criteria": [
+        {
+          "field": "status",
+          "operator": "EQUALS",
+          "value": "ACTIVE"
+        },
+        {
+          "field": "name",
+          "operator": "CONTAINS",
+          "value": "Item"
+        }
+      ]
+    }
+  }
+}

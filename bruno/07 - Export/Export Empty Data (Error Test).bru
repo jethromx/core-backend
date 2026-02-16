@@ -1,0 +1,39 @@
+meta {
+  name: Export Empty Data (Error Test)
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/api/v1/export/custom?format=CSV
+  body: json
+  auth: bearer
+}
+
+params:query {
+  format: CSV
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "fileName": "empty_test",
+    "headers": ["Column1", "Column2"],
+    "data": []
+  }
+}
+
+docs {
+  Test para verificar validación de datos vacíos.
+  
+  Respuesta esperada:
+  - Status: 400 BAD_REQUEST
+  - Body: "No hay datos para exportar" (español)
+  - Body: "No data to export" (inglés con Accept-Language: en)
+  
+  Este test verifica que la API valide correctamente
+  cuando se intenta exportar sin datos.
+}

@@ -141,12 +141,17 @@ public class AuthService implements AuthUseCase {
                 .map(r -> r.getName())
                 .toList();
 
+        List<String> permissions = user.getRoles().stream()
+                .flatMap(r -> r.getPermissionKeys().stream())
+                .distinct()
+                .toList();
+
         Instant now = Instant.now(clock);
         
         // Enforce session limit: revoke oldest tokens if limit exceeded
         enforceSessionLimit(user.getId(), now);
         
-        String access = jwtProvider.generateAccessToken(user.getId(), user.getEmail(), roles);
+        String access = jwtProvider.generateAccessToken(user.getId(), user.getEmail(), roles, permissions);
 
         String tokenFamily = UUID.randomUUID().toString();
         String jti = UUID.randomUUID().toString();
@@ -246,8 +251,13 @@ public class AuthService implements AuthUseCase {
                 .map(r -> r.getName())
                 .toList();
 
+        List<String> permissions = user.getRoles().stream()
+                .flatMap(r -> r.getPermissionKeys().stream())
+                .distinct()
+                .toList();
+
         // ROTACIÓN: revocamos el viejo y generamos uno nuevo en la misma familia
-        String newAccess = jwtProvider.generateAccessToken(user.getId(), user.getEmail(), roles);
+        String newAccess = jwtProvider.generateAccessToken(user.getId(), user.getEmail(), roles, permissions);
         String newJti = UUID.randomUUID().toString();
         String newRefresh = jwtProvider.generateRefreshToken(user.getId(), newJti);
 

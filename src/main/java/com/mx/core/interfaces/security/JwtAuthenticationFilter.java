@@ -79,12 +79,26 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 if (tokenProvider.isAccessToken(claims)) {
                     UUID userId = UUID.fromString(claims.getSubject());
                     List<String> roles = claims.get("roles", List.class);
+                    List<String> permissions = claims.get("permissions", List.class);
                     
-                    log.debug("Valid JWT token for user ID: {} with roles: {}", userId, roles);
+                    if (permissions == null) {
+                        permissions = List.of();
+                    }
+                    
+                    log.debug("Valid JWT token for user ID: {} with roles: {} and permissions: {}", userId, roles, permissions);
 
-                    var authorities = roles.stream()
+                    // Crear authorities desde roles (con prefijo ROLE_) y permissions (sin prefijo)
+                    var roleAuthorities = roles.stream()
                             .map(r -> new SimpleGrantedAuthority("ROLE_" + r))
                             .toList();
+                    
+                    var permissionAuthorities = permissions.stream()
+                            .map(SimpleGrantedAuthority::new)
+                            .toList();
+                    
+                    var authorities = new java.util.ArrayList<org.springframework.security.core.GrantedAuthority>();
+                    authorities.addAll(roleAuthorities);
+                    authorities.addAll(permissionAuthorities);
 
                     var principal = userId.toString();
                     var authentication = new UsernamePasswordAuthenticationToken(principal, null, authorities);

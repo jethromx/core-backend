@@ -1,9 +1,9 @@
 package com.mx.core.cucumber.steps;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
 import java.util.List;
 import java.util.UUID;
-
-import static org.assertj.core.api.Assertions.assertThat;
 
 import com.mx.core.application.service.auth.jwt.JwtTokenProvider;
 import com.mx.core.infrastructure.security.jwt.JwtProperties;
@@ -42,7 +42,7 @@ public class JwtSteps {
 
     @Cuando("se genera un access token para el usuario")
     public void seGeneraUnAccessTokenParaElUsuario() {
-        token = jwtProvider.generateAccessToken(userId, "test@example.com", List.of("USER"));
+        token = jwtProvider.generateAccessToken(userId, "test@example.com", List.of("USER"), List.of("users.read"));
         parsedToken = jwtProvider.parse(token);
     }
 

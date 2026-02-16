@@ -1,0 +1,34 @@
+meta {
+  name: Export Users to PDF
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/v1/export/users?format=PDF
+  body: none
+  auth: bearer
+}
+
+params:query {
+  format: PDF
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+docs {
+  Exporta la lista de usuarios en formato PDF.
+  
+  - Requiere autenticación
+  - Requiere permiso: user:read
+  - El archivo se descarga automáticamente
+  - Nombre de archivo: users_{timestamp}.pdf
+  
+  Características:
+  - Tabla con headers destacados (fondo gris, texto en negrita)
+  - Tabla con ancho completo de página
+  - Formato profesional para impresión
+  - Generado con iText7
+}

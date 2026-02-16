@@ -1,0 +1,32 @@
+meta {
+  name: Export Users to CSV
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/v1/export/users?format=CSV
+  body: none
+  auth: bearer
+}
+
+params:query {
+  format: CSV
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+docs {
+  Exporta la lista de usuarios en formato CSV.
+  
+  - Requiere autenticación
+  - Requiere permiso: user:read
+  - El archivo se descarga automáticamente
+  - Nombre de archivo: users_{timestamp}.csv
+  
+  Encoding: UTF-8
+  Separador: coma (,)
+  Delimitador: comillas dobles (")
+}

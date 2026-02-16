@@ -1,0 +1,41 @@
+meta {
+  name: Export Without Headers (Error Test)
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/api/v1/export/custom?format=CSV
+  body: json
+  auth: bearer
+}
+
+params:query {
+  format: CSV
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "fileName": "no_headers_test",
+    "headers": [],
+    "data": [
+      {"Col1": "Value1", "Col2": "Value2"}
+    ]
+  }
+}
+
+docs {
+  Test para verificar validación de headers vacíos.
+  
+  Respuesta esperada:
+  - Status: 400 BAD_REQUEST
+  - Body: "Los headers son requeridos para la exportación" (español)
+  - Body: "Headers are required for export" (inglés)
+  
+  Este test verifica que la API valide correctamente
+  cuando se intenta exportar sin definir headers.
+}

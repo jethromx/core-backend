@@ -1,0 +1,69 @@
+meta {
+  name: Export Custom Data to PDF
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/api/v1/export/custom?format=PDF
+  body: json
+  auth: bearer
+}
+
+params:query {
+  format: PDF
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "fileName": "employee_report",
+    "headers": ["Employee ID", "Name", "Department", "Salary", "Status"],
+    "data": [
+      {
+        "Employee ID": "EMP001",
+        "Name": "John Doe",
+        "Department": "Engineering",
+        "Salary": 75000,
+        "Status": "Active"
+      },
+      {
+        "Employee ID": "EMP002",
+        "Name": "Jane Smith",
+        "Department": "Marketing",
+        "Salary": 65000,
+        "Status": "Active"
+      },
+      {
+        "Employee ID": "EMP003",
+        "Name": "Bob Johnson",
+        "Department": "Sales",
+        "Salary": 70000,
+        "Status": "Active"
+      }
+    ]
+  }
+}
+
+docs {
+  Exporta datos personalizados en formato PDF.
+  
+  - Requiere autenticación
+  - Requiere permiso: export:custom
+  - El archivo se descarga automáticamente
+  - Nombre de archivo: {fileName}_{timestamp}.pdf
+  
+  Request Body:
+  - fileName (string, opcional): Nombre base del archivo
+  - headers (string[], requerido): Lista de nombres de columnas
+  - data (object[], requerido): Array de objetos con los datos
+  
+  Características PDF:
+  - Tabla profesional con ancho completo
+  - Headers con fondo gris y texto en negrita
+  - Formato imprimible
+  - Generado con iText7
+}

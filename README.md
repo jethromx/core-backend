@@ -37,6 +37,7 @@ Diseñado para iniciar rápidamente cualquier proyecto backend con una base sól
 - ✅ Inyección de dependencias por constructor
 - ✅ Inmutabilidad donde es apropiado (records, value objects)
 - ✅ **Versionado Semántico de API** con política de deprecación
+- ✅ **Paginación y Filtrado Estandarizado** con DTOs reutilizables
 
 ### 🔐 Seguridad
 - ✅ **JWT Authentication** (Access + Refresh tokens)
@@ -54,12 +55,14 @@ Diseñado para iniciar rápidamente cualquier proyecto backend con una base sól
 - ✅ Actuator endpoints (health, metrics, prometheus)
 - ✅ Perfiles de logging (dev/prod)
 
-### 🗄️ Persistencia
+### 🗄️ Persistencia & Rendimiento
 - ✅ PostgreSQL con JPA/Hibernate
 - ✅ Flyway para migraciones de BD
 - ✅ Mappers automáticos (MapStruct)
 - ✅ Paginación implementada
 - ✅ Búsqueda con filtros
+- ✅ **Caché en memoria con Caffeine** (roles, permisos, configuraciones)
+- ✅ Estrategia de invalidación automática
 
 ### 🧪 Testing
 - ✅ Tests unitarios (JUnit 5 + Mockito)
@@ -94,6 +97,7 @@ Diseñado para iniciar rápidamente cualquier proyecto backend con una base sól
 | **JUnit 5** | - | Testing unitario |
 | **Cucumber** | 7.18.1 | Testing BDD |
 | **Jacoco** | 0.8.12 | Cobertura de código |
+| **Caffeine** | 3.1.8 | Caché en memoria |
 | **Gradle** | - | Build tool |
 
 ---
@@ -256,12 +260,14 @@ brew install bruno
 
 ```
 bruno/
-├── 01 - Health/         # Health checks
-├── 02 - Auth/           # Login, logout, refresh
-├── 03 - Users/          # CRUD de usuarios
-├── 04 - Roles/          # CRUD de roles
-├── 05 - Sessions/       # Gestión de sesiones
-└── 06 - Audit/          # Consulta de auditoría
+├── 00 - Versioning/      # API versioning examples
+├── 01 - Pagination Examples/  # Paginación, sorting y filtrado
+├── 02 - Health/         # Health checks
+├── 03 - Auth/           # Login, logout, refresh
+├── 04 - Users/          # CRUD de usuarios
+├── 05 - Roles/          # CRUD de roles
+├── 06 - Sessions/       # Gestión de sesiones
+└── 07 - Audit/          # Consulta de auditoría
 ```
 
 **35+ requests** con:
@@ -270,6 +276,8 @@ bruno/
 - ✅ Documentación en cada request
 - ✅ Ejemplos de uso
 - ✅ Usuarios precargados (admin, test user)
+- ✅ Ejemplos de versionado de API
+- ✅ Ejemplos de paginación y filtrado
 
 📖 **Ver guía completa:** [bruno/README.md](bruno/README.md)
 
@@ -290,8 +298,10 @@ Toda la documentación está organizada en la carpeta [docs/](docs/):
 | [👥 docs/ROLE_CRUD_DOCUMENTATION.md](docs/ROLE_CRUD_DOCUMENTATION.md) | Gestión de roles y permisos |
 | [📊 docs/OBSERVABILITY.md](docs/OBSERVABILITY.md) | Logging, métricas y monitoreo |
 | [📋 docs/AUDIT_DOCUMENTATION.md](docs/AUDIT_DOCUMENTATION.md) | Sistema de auditoría |
-| [� docs/API_VERSIONING.md](docs/API_VERSIONING.md) | **Versionado semántico y deprecación de API** |
-| [�🔍 docs/VALIDACION_LOGGING.md](docs/VALIDACION_LOGGING.md) | Validación del sistema de logging |
+| [🔄 docs/API_VERSIONING.md](docs/API_VERSIONING.md) | **Versionado semántico y deprecación de API** |
+| [📄 docs/PAGINATION_AND_FILTERING.md](docs/PAGINATION_AND_FILTERING.md) | **Paginación, sorting y filtrado estandarizado** |
+| [⚡ docs/CACHE_STRATEGY.md](docs/CACHE_STRATEGY.md) | **Estrategia de caché en memoria con Caffeine** |
+| [🔍 docs/VALIDACION_LOGGING.md](docs/VALIDACION_LOGGING.md) | Validación del sistema de logging |
 | [🎯 docs/FINALIZACION_V1.0.0.md](docs/FINALIZACION_V1.0.0.md) | Release notes v1.0.0 |
 
 **Colección de API:** [bruno/](bruno/) - Prueba el API con Bruno

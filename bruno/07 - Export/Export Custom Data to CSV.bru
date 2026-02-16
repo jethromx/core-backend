@@ -1,0 +1,65 @@
+meta {
+  name: Export Custom Data to CSV
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/v1/export/custom?format=CSV
+  body: json
+  auth: bearer
+}
+
+params:query {
+  format: CSV
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "fileName": "custom_report",
+    "headers": ["Product", "Quantity", "Price", "Total"],
+    "data": [
+      {
+        "Product": "Laptop",
+        "Quantity": 5,
+        "Price": 1200,
+        "Total": 6000
+      },
+      {
+        "Product": "Mouse",
+        "Quantity": 20,
+        "Price": 25,
+        "Total": 500
+      },
+      {
+        "Product": "Keyboard",
+        "Quantity": 15,
+        "Price": 75,
+        "Total": 1125
+      }
+    ]
+  }
+}
+
+docs {
+  Exporta datos personalizados en formato CSV.
+  
+  - Requiere autenticación
+  - Requiere permiso: export:custom
+  - El archivo se descarga automáticamente
+  - Nombre de archivo: {fileName}_{timestamp}.csv
+  
+  Request Body:
+  - fileName (string, opcional): Nombre base del archivo
+  - headers (string[], requerido): Lista de nombres de columnas
+  - data (object[], requerido): Array de objetos con los datos
+  
+  Validaciones:
+  - data no puede estar vacío
+  - headers no puede estar vacío
+  - Las claves en data deben coincidir con headers
+}

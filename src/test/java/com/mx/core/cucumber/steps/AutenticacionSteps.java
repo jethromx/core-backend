@@ -1,5 +1,12 @@
 package com.mx.core.cucumber.steps;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.argThat;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
+
 import java.time.Clock;
 import java.time.Instant;
 import java.util.HashSet;
@@ -7,12 +14,6 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyString;
-import static org.mockito.ArgumentMatchers.argThat;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import com.mx.core.application.port.out.PasswordHasherPort;
@@ -78,7 +79,7 @@ public class AutenticacionSteps {
         when(passwordHasher.matches(argThat(p -> !p.equals(password)), anyString())).thenReturn(false);
         
         // Mock JWT generation
-        when(jwtProvider.generateAccessToken(any(), anyString(), any())).thenReturn("access-token");
+        when(jwtProvider.generateAccessToken(any(), anyString(), any(), any())).thenReturn("access-token");
         when(jwtProvider.generateRefreshToken(any(), anyString())).thenReturn("refresh-token");
         when(jwtProvider.parse(anyString())).thenReturn(mock(io.jsonwebtoken.Jws.class));
         when(jwtProvider.parse(anyString()).getPayload()).thenReturn(mock(io.jsonwebtoken.Claims.class));
