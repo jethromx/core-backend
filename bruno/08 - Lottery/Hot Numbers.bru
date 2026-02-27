@@ -1,0 +1,29 @@
+meta {
+  name: Hot Numbers
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/v1/lottery/analysis/MELATE/hot-numbers?window=100&limit=10
+  body: none
+  auth: none
+}
+
+params:query {
+  window: 100
+  limit: 10
+}
+
+docs {
+  # Números Calientes
+
+  Obtiene los números más frecuentes en los últimos N sorteos.
+
+  **Parámetros:**
+  - window: Cantidad de sorteos a analizar (100, 200, etc.)
+  - limit: Cantidad de números a retornar
+
+  **Uso:** Identificar números con alta frecuencia de aparición.
+}
+

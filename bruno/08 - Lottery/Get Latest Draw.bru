@@ -1,0 +1,19 @@
+meta {
+  name: Get Latest Draw
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/v1/lottery/draws/game/MELATE/latest
+  body: none
+  auth: none
+}
+
+docs {
+  # Obtener último sorteo de Melate
+
+  Retorna el sorteo más reciente.
+  No requiere autenticación.
+}
+

@@ -1,0 +1,30 @@
+meta {
+  name: Decade Distribution
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{baseUrl}}/api/v1/lottery/analysis/MELATE/decade-distribution?window=100
+  body: none
+  auth: none
+}
+
+params:query {
+  window: 100
+}
+
+docs {
+  # Distribución por Decenas
+
+  Análisis de frecuencia por rangos de números:
+  - 1-10
+  - 11-20
+  - 21-30
+  - 31-40
+  - 41-50
+  - 51-56
+
+  **Uso:** Identificar rangos más activos.
+}
+

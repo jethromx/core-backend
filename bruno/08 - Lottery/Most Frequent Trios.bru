@@ -1,0 +1,25 @@
+meta {
+  name: Most Frequent Trios
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{baseUrl}}/api/v1/lottery/analysis/MELATE/trios?window=200&limit=20
+  body: none
+  auth: none
+}
+
+params:query {
+  window: 200
+  limit: 20
+}
+
+docs {
+  # Tríos Más Frecuentes
+
+  Obtiene las combinaciones de 3 números que aparecen juntas con mayor frecuencia.
+
+  **Uso:** Estrategias de selección múltiple.
+}
+

@@ -16,9 +16,13 @@ auth:bearer {
 
 body:json {
   {
-    "name": "CUSTOM_ROLE",
-    "description": "Custom role for specific purposes",
-    "permissionIds": []
+    "name": "LOTTERY_ROLEs",
+    "description": "Loterry role",
+    "permissionKeys": [
+      "lottery.read", 
+      "lottery.sync", 
+      "lottery.analyze"
+    ]
   }
 }
 

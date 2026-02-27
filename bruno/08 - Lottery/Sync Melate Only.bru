@@ -1,0 +1,23 @@
+meta {
+  name: Sync Melate Only
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/v1/lottery/sync/MELATE
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+docs {
+  # Sincronizar solo Melate
+
+  Sincroniza únicamente los sorteos de Melate.
+  Útil para actualizaciones parciales.
+}
+

@@ -16,9 +16,13 @@ auth:bearer {
 
 body:json {
   {
-    "name": "UPDATED_ROLE",
-    "description": "Updated description",
-    "permissionIds": []
+      "name": "LOTTERY_ROLE",
+      "description": "Loterry role",
+      "permissionKeys": [
+        "lottery.read",
+        "lottery.analyze",
+        "lottery.sync"
+      ]
   }
 }
 

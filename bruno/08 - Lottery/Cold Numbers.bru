@@ -1,0 +1,25 @@
+meta {
+  name: Cold Numbers
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/api/v1/lottery/analysis/MELATE/cold-numbers?window=100&limit=10
+  body: none
+  auth: none
+}
+
+params:query {
+  window: 100
+  limit: 10
+}
+
+docs {
+  # Números Fríos
+
+  Obtiene los números menos frecuentes.
+
+  **Uso:** Identificar números "atrasados" que podrían aparecer pronto.
+}
+

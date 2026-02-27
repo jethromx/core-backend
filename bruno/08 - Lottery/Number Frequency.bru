@@ -1,0 +1,23 @@
+meta {
+  name: Number Frequency
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/api/v1/lottery/analysis/MELATE/frequency?window=100
+  body: none
+  auth: none
+}
+
+params:query {
+  window: 100
+}
+
+docs {
+  # Frecuencia de Todos los Números
+
+  Análisis completo de frecuencia para todos los números (1-56).
+  Incluye clasificación (HOT/COLD/NORMAL) y gaps.
+}
+

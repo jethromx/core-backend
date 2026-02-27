@@ -18,6 +18,8 @@ public interface RoleRepositoryPort {
 
     boolean existsByName(String name);
 
+    boolean existsById(UUID id);
+
     Role save(Role role);
 
     void deleteById(UUID id);

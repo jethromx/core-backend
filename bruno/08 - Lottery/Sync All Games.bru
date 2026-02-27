@@ -1,0 +1,35 @@
+meta {
+  name: Sync All Games
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/v1/lottery/sync/all
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+docs {
+  # Sincronizar todos los juegos
+
+  Obtiene históricos de sorteos desde el sitio oficial de Pronósticos y los almacena en la base de datos.
+
+  **Requiere:** Permiso `lottery.sync` (rol ADMIN)
+
+  **Juegos sincronizados:**
+  - Melate
+  - Revancha
+  - Revanchita
+
+  **Respuesta:**
+  - totalScraped: Total de sorteos encontrados
+  - newDraws: Sorteos nuevos insertados
+  - existingDraws: Sorteos que ya existían
+  - errors: Lista de errores si los hubo
+}
+

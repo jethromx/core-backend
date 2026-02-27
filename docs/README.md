@@ -26,6 +26,12 @@
 - **[CONFIGURATION.md](CONFIGURATION.md)** - Guía de configuración del proyecto
 - **[FLYWAY.md](FLYWAY.md)** - Migraciones de base de datos con Flyway
 
+## 🚀 CI/CD y DevOps
+
+- **[CI_CD_PIPELINE.md](CI_CD_PIPELINE.md)** - Pipeline completo de GitHub Actions
+- **[DOCKER_SETUP_SUMMARY.md](DOCKER_SETUP_SUMMARY.md)** - Configuración de Docker
+- **[DOCKER_CI_CD.md](DOCKER_CI_CD.md)** - Integración Docker con CI/CD
+
 ## 📊 Observabilidad y Testing
 
 - **[OBSERVABILITY.md](OBSERVABILITY.md)** - Métricas, logging y monitoreo

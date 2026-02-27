@@ -14,6 +14,7 @@ import org.springframework.context.annotation.EnableAspectJAutoProxy;
  *   <li><b>Arquitectura Hexagonal:</b> Separación clara entre Domain, Application, Infrastructure e Interfaces</li>
  *   <li><b>Seguridad JWT:</b> Autenticación con Access Tokens (15 min) y Refresh Tokens (30 días)</li>
  *   <li><b>RBAC:</b> Control de acceso basado en roles con permisos granulares</li>
+ *   <li><b>Lotería:</b> Scraping y análisis de Melate, Revancha y Revanchita</li>
  *   <li><b>Rate Limiting:</b> Protección contra ataques de fuerza bruta y DDoS</li>
  *   <li><b>Observabilidad:</b> Logging estructurado con MDC (correlation ID, request ID, user ID)</li>
  *   <li><b>Testing:</b> Cobertura >90% con unit tests, integration tests y BDD con Cucumber</li>
@@ -55,6 +56,8 @@ import org.springframework.context.annotation.EnableAspectJAutoProxy;
  *   <li><code>POST /api/v1/auth/logout</code> - Cerrar sesión e invalidar refresh token</li>
  *   <li><code>GET /api/v1/users</code> - Listar usuarios (requiere ADMIN)</li>
  *   <li><code>GET /api/v1/roles</code> - Listar roles (requiere ADMIN)</li>
+ *   <li><code>POST /api/v1/lottery/sync/all</code> - Sincronizar sorteos (requiere ADMIN)</li>
+ *   <li><code>GET /api/v1/lottery/analysis/{game}/hot-numbers</code> - Números calientes</li>
  *   <li><code>GET /swagger-ui.html</code> - Documentación interactiva de API</li>
  * </ul>
  *

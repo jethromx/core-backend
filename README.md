@@ -5,6 +5,8 @@
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Architecture](https://img.shields.io/badge/Architecture-Hexagonal-blueviolet.svg)](ARCHITECTURE_REVIEW.md)
 [![Coverage](https://img.shields.io/badge/Coverage->90%25-success.svg)](TESTING.md)
+[![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker)](Dockerfile)
+[![CI/CD](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-2088FF?logo=github-actions)](/.github/workflows/ci-cd.yml)
 
 **Core Backend** es un proyecto base flexible y listo para producción que implementa las mejores prácticas de arquitectura hexagonal, seguridad JWT, RBAC, observabilidad y rate limiting.
 
@@ -98,7 +100,9 @@ Diseñado para iniciar rápidamente cualquier proyecto backend con una base sól
 | **Cucumber** | 7.18.1 | Testing BDD |
 | **Jacoco** | 0.8.12 | Cobertura de código |
 | **Caffeine** | 3.1.8 | Caché en memoria |
-| **Gradle** | - | Build tool |
+| **Gradle** | 9.3 | Build tool |
+| **Docker** | - | Containerización |
+| **GitHub Actions** | - | **CI/CD Pipeline automatizado** |
 
 ---
 
@@ -156,6 +160,33 @@ HTTP Request → Controllers (interfaces)
 - Docker & Docker Compose (para PostgreSQL)
 - Gradle (incluido con wrapper)
 
+### Opción 1: Con Docker (Recomendado) 🐳
+
+La forma más rápida de iniciar todo el stack:
+
+```bash
+# Construir imagen y levantar servicios
+./docker.sh build
+./docker.sh run-all
+
+# Ver logs
+./docker.sh logs
+
+# Ver estado
+./docker.sh status
+```
+
+La aplicación estará disponible en: `http://localhost:8080`
+
+Ver todos los comandos disponibles:
+```bash
+./docker.sh help
+```
+
+📖 **Documentación completa:** [docs/DOCKER_CI_CD.md](docs/DOCKER_CI_CD.md)
+
+### Opción 2: Desarrollo Local
+
 ### 1. Clonar el Repositorio
 
 ```bash
@@ -166,7 +197,7 @@ cd core-backend
 ### 2. Iniciar PostgreSQL
 
 ```bash
-docker-compose up -d
+docker-compose up -d postgres
 ```
 
 ### 3. Configurar Variables de Entorno (opcional)
@@ -301,6 +332,8 @@ Toda la documentación está organizada en la carpeta [docs/](docs/):
 | [🔄 docs/API_VERSIONING.md](docs/API_VERSIONING.md) | **Versionado semántico y deprecación de API** |
 | [📄 docs/PAGINATION_AND_FILTERING.md](docs/PAGINATION_AND_FILTERING.md) | **Paginación, sorting y filtrado estandarizado** |
 | [⚡ docs/CACHE_STRATEGY.md](docs/CACHE_STRATEGY.md) | **Estrategia de caché en memoria con Caffeine** |
+| [🐳 docs/CI_CD_PIPELINE.md](docs/CI_CD_PIPELINE.md) | **Pipeline CI/CD con GitHub Actions y Docker** |
+| [🐳 docs/DOCKER_CI_CD.md](docs/DOCKER_CI_CD.md) | **Docker y CI/CD con GitHub Actions** |
 | [🔍 docs/VALIDACION_LOGGING.md](docs/VALIDACION_LOGGING.md) | Validación del sistema de logging |
 | [🎯 docs/FINALIZACION_V1.0.0.md](docs/FINALIZACION_V1.0.0.md) | Release notes v1.0.0 |
 
@@ -334,6 +367,79 @@ Toda la documentación está organizada en la carpeta [docs/](docs/):
 ```
 
 📖 **Ver configuración completa:** [docs/CONFIGURATION.md](docs/CONFIGURATION.md)
+
+---
+
+## 🐳 CI/CD y Docker
+
+### Pipeline Automatizado
+
+El proyecto incluye un **pipeline completo de CI/CD** con GitHub Actions:
+
+```yaml
+✅ Tests automáticos (JUnit + Cucumber)
+✅ Compilación con Gradle
+✅ Construcción de imagen Docker multi-arquitectura (amd64/arm64)
+✅ Publicación en GitHub Container Registry (GHCR)
+✅ Tags semánticos automáticos
+✅ Despliegue a staging/production
+```
+
+### Uso del Pipeline
+
+**Trigger automático en:**
+- Push a `main` o `develop`
+- Pull Requests
+- Creación de tags (releases)
+
+**Script helper incluido:**
+```bash
+# Simular pipeline completo localmente
+./ci-cd.sh simulate-ci
+
+# Crear release y disparar pipeline
+./ci-cd.sh release 1.0.1
+
+# Ver workflows en GitHub
+./ci-cd.sh workflows
+
+# Ver ayuda
+./ci-cd.sh help
+```
+
+### Construcción de Imagen Docker
+
+```bash
+# Build local
+docker build -t core-backend:latest .
+
+# Run local
+docker run -p 8080:8080 --env-file .env core-backend:latest
+
+# Con docker-compose
+docker-compose up
+```
+
+### Pull desde GitHub Container Registry
+
+```bash
+# Última versión
+docker pull ghcr.io/<owner>/core-backend:latest
+
+# Versión específica
+docker pull ghcr.io/<owner>/core-backend:1.0.0
+```
+
+### Tags Generados Automáticamente
+
+Para cada release (ej: `v1.2.3`):
+- `1.2.3` - Versión exacta
+- `1.2` - Minor version
+- `1` - Major version
+- `latest` - Última versión estable
+- `main-<sha>` - Commit específico
+
+📖 **Ver guía completa:** [docs/CI_CD_PIPELINE.md](docs/CI_CD_PIPELINE.md)
 
 ---
 

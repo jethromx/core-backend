@@ -1,0 +1,22 @@
+meta {
+  name: Get Recent Draws
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/v1/lottery/draws/game/MELATE/recent?limit=50
+  body: none
+  auth: none
+}
+
+params:query {
+  limit: 50
+}
+
+docs {
+  # Obtener últimos 50 sorteos
+
+  Configura el parámetro `limit` para obtener más o menos sorteos.
+}
+

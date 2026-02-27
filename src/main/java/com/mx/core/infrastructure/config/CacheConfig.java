@@ -36,6 +36,14 @@ public class CacheConfig {
     public static final String USER_ROLES_CACHE = "userRoles";
     public static final String PERMISSIONS_CACHE = "permissions";
 
+    // Lottery caches
+    public static final String LOTTERY_FREQUENCY_CACHE = "lottery-frequency";
+    public static final String LOTTERY_PAIRS_CACHE = "lottery-pairs";
+    public static final String LOTTERY_TRIOS_CACHE = "lottery-trios";
+    public static final String LOTTERY_DECADES_CACHE = "lottery-decades";
+    public static final String LOTTERY_SUMS_CACHE = "lottery-sums";
+    public static final String LOTTERY_EVENODD_CACHE = "lottery-evenodd";
+
     /**
      * Configuración del CacheManager con Caffeine.
      * 
@@ -51,7 +59,13 @@ public class CacheConfig {
             ROLE_BY_ID_CACHE,
             ROLE_BY_NAME_CACHE,
             USER_ROLES_CACHE,
-            PERMISSIONS_CACHE
+            PERMISSIONS_CACHE,
+            LOTTERY_FREQUENCY_CACHE,
+            LOTTERY_PAIRS_CACHE,
+            LOTTERY_TRIOS_CACHE,
+            LOTTERY_DECADES_CACHE,
+            LOTTERY_SUMS_CACHE,
+            LOTTERY_EVENODD_CACHE
         );
         
         cacheManager.setCaffeine(caffeineCacheBuilder());

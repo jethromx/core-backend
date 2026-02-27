@@ -51,6 +51,9 @@ Si es tu primera vez con el proyecto, sigue este orden:
 | [AUDIT_DOCUMENTATION.md](AUDIT_DOCUMENTATION.md) | Sistema de auditoría y trazabilidad | Compliance |
 | [OBSERVABILITY.md](OBSERVABILITY.md) | Logging, métricas y monitoreo | Observabilidad |
 | [FLYWAY.md](FLYWAY.md) | Migraciones de BD + Troubleshooting | Base de Datos |
+| [CI_CD_PIPELINE.md](CI_CD_PIPELINE.md) | **Pipeline CI/CD completo con GitHub Actions** | **DevOps** |
+| [CI_CD_QUICKSTART.md](CI_CD_QUICKSTART.md) | **Guía rápida de uso del pipeline (5 min)** | **DevOps** |
+| [DOCKER_CI_CD.md](DOCKER_CI_CD.md) | Docker y CI/CD con GitHub Actions | DevOps |
 
 ### Testing y Calidad
 
@@ -88,11 +91,14 @@ Si es tu primera vez con el proyecto, sigue este orden:
 
 **Documentos clave:**
 
+- [CI_CD_QUICKSTART.md](CI_CD_QUICKSTART.md) - Guía rápida del pipeline (5 min)
+- [CI_CD_PIPELINE.md](CI_CD_PIPELINE.md) - Pipeline completo de GitHub Actions
+- [DOCKER_CI_CD.md](DOCKER_CI_CD.md) - Docker y pipelines de CI/CD
 - [CONFIGURATION.md](CONFIGURATION.md) - Variables de entorno
 - [OBSERVABILITY.md](OBSERVABILITY.md) - Logs y métricas
 - [QUICKSTART.md](QUICKSTART.md) - Deploy rápido
 
-**Tiempo estimado:** 1 hora
+**Tiempo estimado:** 1-2 horas
 
 ### Para QA/Testers
 

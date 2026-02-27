@@ -17,6 +17,7 @@ import org.springframework.security.config.annotation.method.configuration.Enabl
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+import org.springframework.security.config.annotation.web.configurers.HeadersConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
@@ -29,14 +30,15 @@ import jakarta.servlet.http.HttpServletResponse;
 
 @Configuration
 @EnableWebSecurity
-@EnableMethodSecurity(prePostEnabled = true)
+@EnableMethodSecurity() //prePostEnabled = true default
 public class SecurityConfig {
 
     private static final Logger log = LoggerFactory.getLogger(SecurityConfig.class);
     private static final ObjectMapper objectMapper = new ObjectMapper();
 
     @Bean
-    SecurityFilterChain securityFilterChain(HttpSecurity http, JwtTokenProvider tokenProvider) throws Exception {
+    @SuppressWarnings("unused") // Spring invoke this method via reflection
+    SecurityFilterChain securityFilterChain(HttpSecurity http, JwtTokenProvider tokenProvider) {
         log.info("SecurityConfig.securityFilterChain loaded");
         return http
                 .csrf(AbstractHttpConfigurer::disable)
@@ -49,9 +51,9 @@ public class SecurityConfig {
                                 .includeSubDomains(true)
                                 .maxAgeInSeconds(31536000) // 1 year
                         )
-                        .contentTypeOptions(Customizer.withDefaults()) // X-Content-Type-Options: nosniff
+                        .contentTypeOptions(Customizer.withDefaults()) // X-Content-Type-Options: nos-niff
                         .xssProtection(Customizer.withDefaults()) // X-XSS-Protection: 1; mode=block
-                        .frameOptions(frameOptions -> frameOptions.deny()) // X-Frame-Options: DENY
+                        .frameOptions(HeadersConfigurer.FrameOptionsConfig::deny) // X-Frame-Options: DENY
                         .contentSecurityPolicy(csp -> csp
                                 .policyDirectives("default-src 'self'; frame-ancestors 'none'")
                         )

@@ -1,0 +1,57 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Build artifacts
+build/
+target/
+.gradle/
+*.jar
+*.war
+*.ear
+*.class
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.settings/
+.project
+.classpath
+
+# Logs
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Documentation
+docs/
+*.md
+LICENSE
+
+# Test files
+bruno/
+
+# Environment
+.env
+.env.local
+.env.example
+
+# Docker
+docker-compose.yml
+Dockerfile
+
+# Scripts
+*.sh
+
+# Misc
+*.sql
+CHANGELOG.md
+PROJECT_STRUCTURE.md
+

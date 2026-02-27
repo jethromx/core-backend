@@ -1,0 +1,25 @@
+meta {
+  name: Most Frequent Pairs
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/api/v1/lottery/analysis/MELATE/pairs?window=200&limit=20
+  body: none
+  auth: none
+}
+
+params:query {
+  window: 200
+  limit: 20
+}
+
+docs {
+  # Pares Más Frecuentes
+
+  Obtiene las combinaciones de 2 números que aparecen juntas con mayor frecuencia.
+
+  **Uso:** Estrategias de selección de números complementarios.
+}
+

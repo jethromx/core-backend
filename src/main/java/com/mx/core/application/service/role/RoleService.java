@@ -51,8 +51,9 @@ public class RoleService implements RoleUseCase {
             throw new RoleDuplicateException("Role already exists with name: " + cmd.name());
         }
 
+        // NO generar UUID aquí - dejar que JPA lo genere con @GeneratedValue
         Role role = new Role(
-                UUID.randomUUID(),
+                null,  // ID null para nuevas entidades
                 cmd.name(),
                 cmd.description(),
                 cmd.permissionKeys()
@@ -68,8 +69,11 @@ public class RoleService implements RoleUseCase {
         @CacheEvict(value = CacheConfig.USER_ROLES_CACHE, allEntries = true)
     })
     public Role update(UUID id, UpdateRoleCommand cmd) {
-        Role existingRole = getById(id);
+        // Cargar el rol existente sin cache para evitar problemas de concurrencia
+        Role existingRole = roleRepository.findById(id)
+                .orElseThrow(() -> new RoleNotFoundException("Role not found with id: " + id));
 
+        // Crear nueva instancia con los datos actualizados
         Role updatedRole = new Role(
                 existingRole.getId(),
                 existingRole.getName(), // name is immutable

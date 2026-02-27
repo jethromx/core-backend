@@ -93,6 +93,15 @@ storage:
     from: ${EMAIL_FROM:noreply@example.com}
     from-name: ${EMAIL_FROM_NAME:Core Backend}
 
+# Lottery Module Configuration
+lottery:
+  scraper:
+    base-url: ${LOTTERY_SCRAPER_URL:https://www.pronosticos.gob.mx}
+    timeout-ms: ${LOTTERY_SCRAPER_TIMEOUT:10000}
+    user-agent: ${LOTTERY_USER_AGENT:Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36}
+  cache:
+    ttl-minutes: ${LOTTERY_CACHE_TTL:60}  # Cache TTL for analysis results
+
 logging:
   level:
     root: INFO

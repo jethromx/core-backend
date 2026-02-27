@@ -1,0 +1,24 @@
+meta {
+  name: Number Gaps
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{baseUrl}}/api/v1/lottery/analysis/MELATE/gaps
+  body: none
+  auth: none
+}
+
+docs {
+  # Gaps (Sorteos desde última aparición)
+
+  Para cada número (1-56), muestra cuántos sorteos han pasado desde su última aparición.
+
+  **Interpretación:**
+  - Gap = 0: Apareció en el último sorteo
+  - Gap alto: Muchos sorteos sin aparecer (número "atrasado")
+
+  **Uso:** Identificar números que no han salido recientemente.
+}
+
